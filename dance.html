@@ -78,6 +78,43 @@
     <p>留給下一支的雙主角舞蹈。</p>
   </article>
 </section>
+
+<section class="tour" aria-label="四站巡遊">
+<style>
+.tour{max-width:980px;margin:10px auto 0;padding:10px 20px 0;text-align:center}
+.tour .ring{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.tour a{position:relative;text-decoration:none;color:#f3efff;border:1px solid #6d5bb0;border-radius:999px;padding:10px 20px;background:linear-gradient(135deg,#241b3d,#3a2566);transition:transform .2s,box-shadow .2s;overflow:hidden}
+.tour a:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 28px rgba(255,122,60,.45);border-color:#ff7a3c}
+.tour a.here{background:linear-gradient(135deg,#ff7a3c,#ffb37a);color:#14101f;font-weight:700;border-color:#ffd9c2;box-shadow:0 0 24px rgba(255,140,60,.65)}
+.tour a .spark{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.tour p{color:#c9bfff;margin:6px 0 0}
+</style>
+<p class="kicker">🔥 四站巡遊</p>
+<h2 style="font-size:1.35rem">同一座仙門，四個入口</h2>
+<p>內容同步更新，任一站都能逛完整套；點徽章跳到其他站的這一頁。</p>
+<div class="ring" id="tourRing"></div>
+<script>
+(function(){
+ var sites=[
+  {host:'musi-nangongwan.vercel.app',base:'https://musi-nangongwan.vercel.app/',label:'▲ Vercel 站'},
+  {host:'musi-nangongwan.pages.dev',base:'https://musi-nangongwan.pages.dev/',label:'☁️ Cloudflare 站'},
+  {host:'musi-nangongwan.neocities.org',base:'https://musi-nangongwan.neocities.org/',label:'🐱 Neocities 站'},
+  {host:'ai-wwx.github.io',base:'https://ai-wwx.github.io/musi-nangongwan/',label:'🐙 GitHub 站'}
+ ];
+ var page=(location.pathname.split('/').pop()||'index.html');
+ if(!page.endsWith('.html')) page='index.html';
+ var ring=document.getElementById('tourRing');
+ sites.forEach(function(s){
+  var a=document.createElement('a');
+  a.href=s.base+page;
+  a.innerHTML='<span class="spark"></span>'+s.label+(location.hostname===s.host?' · 你正在這站':' →');
+  if(location.hostname===s.host) a.className='here';
+  ring.appendChild(a);
+ });
+})();
+</script>
+</section>
 <footer>牧司 · 全部造型展示 · 之後有新造型也會加進來</footer>
 </body>
 </html>
