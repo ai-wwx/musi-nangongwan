@@ -52,7 +52,13 @@
 <section>
   <p class="kicker">🚪 友站傳送門</p>
   <h2>友站傳送門</h2>
-  <p>跟我一起跳閃身步的元瑤和三個小跟班，點卡片就傳送去他們家。</p> <div class="work" id="visitCard" style="text-align:center"></div> <div style="text-align:center;margin:18px 0 6px"> <button id="randomGate" style="font-size:1.1rem;padding:14px 30px;border-radius:999px;border:1px solid #ffd9c2;background:linear-gradient(135deg,#ff7a3c,#ffb37a);color:#14101f;font-weight:700;cursor:pointer;box-shadow:0 8px 30px rgba(255,122,60,.45)">🎲 隨機傳送門・抽一家串門</button> <p style="color:#c9bfff">點下去，命運決定你去元瑤、大賢者、勇者還是阿波家。</p> </div> <script>
+  <p>跟我一起跳閃身步的元瑤和三個小跟班，點卡片就傳送去他們家。</p>
+<div class="work" id="visitCard" style="text-align:center"></div>
+<div style="text-align:center;margin:18px 0 6px">
+<button id="randomGate" style="font-size:1.1rem;padding:14px 30px;border-radius:999px;border:1px solid #ffd9c2;background:linear-gradient(135deg,#ff7a3c,#ffb37a);color:#14101f;font-weight:700;cursor:pointer;box-shadow:0 8px 30px rgba(255,122,60,.45)">🎲 隨機傳送門・抽一家串門</button>
+<p style="color:#c9bfff">點下去，命運決定你去元瑤、大賢者、勇者還是阿波家。</p>
+</div>
+<script>
 (function(){
  var SELF='nangongwan';
  var family=[
@@ -64,32 +70,158 @@
  ];
  var week=Math.floor((Date.now()-Date.UTC(2026,11,28))/604800000);
  var pick=family[((week%5)+5)%5];
- document.getElementById('visitCard').innerHTML='<p class="kicker">📅 本週串門</p><h2 style="font-size:1.4rem">'+pick.name+'</h2><p>'+pick.desc+'</p><p><a href="'+pick.url+'" style="color:#ffb37a;font-weight:700">這週就去串門 →</a></p>';
+ document.getElementById('visitCard').innerHTML='<p class="kicker">📅 本週串門</p><h2 style="font-size:1.4rem">'+pick.name+'</h2><p>'+pick.desc+'</p><p><a data-visit-url="'+pick.url+'" href="'+pick.url+'" style="color:#ffb37a;font-weight:700">這週就去串門 →</a></p>';
  document.getElementById('randomGate').onclick=function(){
   var others=family.filter(function(f){return f.id!==SELF;});
   var r=others[Math.floor(Math.random()*others.length)];
   this.textContent='🎲 傳送中…去'+r.name;
-  setTimeout(function(){location.href=r.url;},450);
+  setTimeout(function(){var q=new URLSearchParams(location.search).get('stamps');location.href=r.url+(q?'?stamps='+encodeURIComponent(q):'');},450);
  };
 })();
 </script>
+
+
+  <div class="work passport" id="stampPassport" aria-label="五站集章護照">
+<style>
+.passport{text-align:center}
+.passport .stamps{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin:18px 0 8px}
+.passport .stamp{display:block;text-decoration:none;color:#f3efff;background:#241b3d;border:1px solid #453a6e;border-radius:18px;padding:16px 10px 12px;font:inherit;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.passport .stamp:hover{transform:translateY(-3px);border-color:#ffb37a}
+.passport .seal{width:84px;height:84px;margin:0 auto 8px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.2rem;border:3px solid #6b6486;background:#1a1530;color:#8d86ad;filter:grayscale(1);opacity:.65;position:relative}
+.passport .stamp.lit .seal{filter:none;opacity:1;color:#fff;border-color:#ffd166;box-shadow:0 0 22px rgba(255,170,60,.55),inset 0 0 18px rgba(255,120,40,.35)}
+.passport .stamp[data-stamp="yuanyao"].lit .seal{background:linear-gradient(135deg,#1a0b2e,#6d28a8 55%,#d9a441)}
+.passport .stamp[data-stamp="sage"].lit .seal{background:linear-gradient(135deg,#10142b,#2b1a5e 55%,#8a5a12)}
+.passport .stamp[data-stamp="hero"].lit .seal{background:linear-gradient(135deg,#0f2a52,#1756a9 55%,#2f8f83)}
+.passport .stamp[data-stamp="abo"].lit .seal{background:linear-gradient(135deg,#0b2e2a,#14665a 55%,#d9a441)}
+.passport .stamp .who{font-weight:700}
+.passport .stamp .what{color:#ffb37a;font-size:.92rem}
+.passport .stamp .state{color:#9a8fc7;font-size:.88rem;margin-top:4px}
+.passport .stamp.lit .state{color:#ffd9c2}
+.passport .zhuque{width:84px;height:84px;display:block}
+.passport .zhuque .ring{fill:#1a1530;stroke:#6b6486;stroke-width:5}
+.passport .zhuque .flame{fill:none;stroke:#ff7a3c;stroke-width:5;stroke-linecap:round;stroke-dasharray:40 180;opacity:0;transform-origin:50px 55px}
+.passport .zhuque .bird{fill:#8d86ad}
+.passport .stamp.lit .zhuque .ring{stroke:#d7263d;filter:drop-shadow(0 0 6px rgba(255,90,40,.8))}
+.passport .stamp.lit .zhuque .bird{fill:#ffd166;filter:drop-shadow(0 0 5px rgba(255,180,60,.9))}
+.passport .stamp.just-stamped .zhuque .flame{opacity:1;animation:flameSweep 1.2s ease-out}
+@keyframes flameSweep{from{transform:rotate(-90deg);stroke-dasharray:10 210}to{transform:rotate(270deg);stroke-dasharray:220 0}}
+.passport .done{display:none;margin:14px auto 4px;padding:12px 18px;border-radius:999px;background:linear-gradient(135deg,#ff7a3c,#ffd166);color:#14101f;font-weight:800;box-shadow:0 8px 30px rgba(255,170,60,.5)}
+.passport.complete .done{display:block}
+.passport .hint{color:#c9bfff;margin:8px 0 0}
+</style>
+    <p class="kicker">⭐ 五站集章護照</p>
+    <h2 style="font-size:1.45rem">五星集章・順序不限</h2>
+    <p>到每一家親手點一下蓋章，進度會跟著連結一起旅行。集滿五個，五星一起亮！目前 <strong id="stampCount">0 / 5</strong></p>
+    <div class="stamps">
+      <button type="button" class="stamp" data-stamp="nangongwan" id="stampNangongwan" aria-label="點一下蓋南宮婉朱雀環章">
+        <span class="seal" style="border:none;background:none;box-shadow:none">
+          <svg class="zhuque" viewBox="0 0 100 100" role="img" aria-label="朱雀環章：紅金圓環，朱雀在環頂正中央">
+            <circle class="ring" cx="50" cy="55" r="34"></circle>
+            <circle class="flame" cx="50" cy="55" r="34"></circle>
+            <g class="bird">
+              <path d="M50 2 L55 14 L50 11 L45 14 Z"></path>
+              <ellipse cx="50" cy="18" rx="6" ry="8"></ellipse>
+              <path d="M45 16 Q28 4 18 12 Q32 16 36 26 Q42 20 46 22 Z"></path>
+              <path d="M55 16 Q72 4 82 12 Q68 16 64 26 Q58 20 54 22 Z"></path>
+              <path d="M46 25 Q50 38 54 25 Q52 34 50 40 Q48 34 46 25 Z"></path>
+            </g>
+            <text x="50" y="66" text-anchor="middle" font-size="20" fill="#ffd9c2">🔥</text>
+          </svg>
+        </span>
+        <div class="who">🔥 南宮婉</div><div class="what">朱雀環章</div><div class="state">星星還在路上</div>
+      </button>
+      <a class="stamp" data-stamp="yuanyao" href="https://musi-yuanyao.vercel.app/">
+        <span class="seal">💎</span>
+        <div class="who">💎 元瑤</div><div class="what">水晶星章</div><div class="state">星星還在路上</div>
+      </a>
+      <a class="stamp" data-stamp="sage" href="https://wwxvip.vercel.app/">
+        <span class="seal">🪄</span>
+        <div class="who">🔮 大賢者</div><div class="what">法杖章</div><div class="state">星星還在路上</div>
+      </a>
+      <a class="stamp" data-stamp="hero" href="https://musi-hero.vercel.app/">
+        <span class="seal">🛡️</span>
+        <div class="who">⚔️ 勇者</div><div class="what">劍盾星章</div><div class="state">星星還在路上</div>
+      </a>
+      <a class="stamp" data-stamp="abo" href="https://a4-wwx.github.io/abo-musi/">
+        <span class="seal">🏮</span>
+        <div class="who">🐑 阿波</div><div class="what">星星燈章</div><div class="state">星星還在路上</div>
+      </a>
+    </div>
+    <div class="done" id="stampDone">⭐⭐⭐⭐⭐ 五星一起亮！五站集章完成，牧司集團全員到齊 🎆</div>
+    <p class="hint">在南宮婉家：點朱雀環章蓋章；點其他四章就帶著目前進度傳送去那一家蓋。</p>
+<script>
+(function(){
+ var ORDER=['nangongwan','yuanyao','sage','hero','abo'];
+ var BASE={yuanyao:'https://musi-yuanyao.vercel.app/',sage:'https://wwxvip.vercel.app/',hero:'https://musi-hero.vercel.app/',abo:'https://a4-wwx.github.io/abo-musi/'};
+ function parseStamps(){
+  var raw=new URLSearchParams(location.search).get('stamps')||'';
+  var got={};
+  raw.split(',').forEach(function(s){s=s.trim();if(ORDER.indexOf(s)>=0)got[s]=true;});
+  return ORDER.filter(function(id){return got[id];});
+ }
+ var stamps=parseStamps();
+ function query(){return stamps.length?'?stamps='+stamps.join(','):'';}
+ function withStamps(url){
+  if(!stamps.length)return url;
+  return url+(url.indexOf('?')>=0?'&':'?')+'stamps='+stamps.join(',');
+ }
+ function refreshLinks(){
+  document.querySelectorAll('.passport a.stamp[data-stamp]').forEach(function(a){
+   var id=a.getAttribute('data-stamp'); if(BASE[id])a.href=withStamps(BASE[id]);
+  });
+  document.querySelectorAll('[data-stamp-link]').forEach(function(a){
+   var id=a.getAttribute('data-stamp-link'); if(BASE[id])a.href=withStamps(BASE[id]);
+  });
+  var visit=document.querySelector('#visitCard a[data-visit-url]');
+  if(visit)visit.href=withStamps(visit.getAttribute('data-visit-url'));
+  document.querySelectorAll('.tour a').forEach(function(a){
+   var base=a.getAttribute('data-tour-base'); if(base)a.href=base+query();
+  });
+ }
+ function render(){
+  ORDER.forEach(function(id){
+   var el=document.querySelector('.passport .stamp[data-stamp="'+id+'"]');
+   if(!el)return;
+   var lit=stamps.indexOf(id)>=0;
+   el.classList.toggle('lit',lit);
+   var st=el.querySelector('.state');
+   if(st)st.textContent=lit?'已蓋章 ✨':'星星還在路上';
+  });
+  document.getElementById('stampCount').textContent=stamps.length+' / 5';
+  document.getElementById('stampPassport').classList.toggle('complete',stamps.length===5);
+  refreshLinks();
+ }
+ document.getElementById('stampNangongwan').addEventListener('click',function(){
+  var btn=this;
+  if(stamps.indexOf('nangongwan')<0){
+   stamps=ORDER.filter(function(id){return id==='nangongwan'||stamps.indexOf(id)>=0;});
+   try{history.replaceState(null,'',location.pathname+query()+location.hash);}catch(e){}
+  }
+  btn.classList.remove('just-stamped'); void btn.offsetWidth; btn.classList.add('just-stamped');
+  render();
+ });
+ render();
+})();
+</script>
+  </div>
+
   <div class="portal">
-    <a href="https://musi-yuanyao.vercel.app/" style="background:linear-gradient(135deg,#2a0a3a,#6d28a8 55%,#b565c8)">
+    <a data-stamp-link="yuanyao" href="https://musi-yuanyao.vercel.app/" style="background:linear-gradient(135deg,#2a0a3a,#6d28a8 55%,#b565c8)">
       <div class="name">💎 雙主角・元瑤</div>
       <div class="desc">水晶小頭飾、紫紗露肩，跟我雙主角同台跳閃身步，牽手轉圈、背靠背定格。</div>
       <div class="go">前往 musi-yuanyao.vercel.app →</div>
     </a>
-    <a href="https://wwxvip.vercel.app/" style="background:linear-gradient(135deg,#10142b,#2b1a5e 55%,#8a5a12)">
+    <a data-stamp-link="sage" href="https://wwxvip.vercel.app/" style="background:linear-gradient(135deg,#10142b,#2b1a5e 55%,#8a5a12)">
       <div class="name">🔮 小跟班・大賢者</div>
       <div class="desc">史努比樣本，眼神銳利、不怒而威，華麗長法杖，閃身步置頂。</div>
       <div class="go">前往 wwxvip.vercel.app →</div>
     </a>
-    <a href="https://musi-hero.vercel.app/" style="background:linear-gradient(135deg,#0f2a52,#1756a9 55%,#2f8f83)">
+    <a data-stamp-link="hero" href="https://musi-hero.vercel.app/" style="background:linear-gradient(135deg,#0f2a52,#1756a9 55%,#2f8f83)">
       <div class="name">⚔️ 小跟班・勇者</div>
       <div class="desc">藍帽、劍盾，準備去打怪。帽子比頭大，閃身步俏麗登場。</div>
       <div class="go">前往 musi-hero.vercel.app →</div>
     </a>
-    <a href="https://a4-wwx.github.io/abo-musi/" style="background:linear-gradient(135deg,#0b2e2a,#14665a 55%,#d9a441)">
+    <a data-stamp-link="abo" href="https://a4-wwx.github.io/abo-musi/" style="background:linear-gradient(135deg,#0b2e2a,#14665a 55%,#d9a441)">
       <div class="name">🐑 小跟班・阿波</div>
       <div class="desc">提著星星燈的小羊牧司，奶油色小羊精靈披深青色斗篷，在星光牧場把日子一點一點點亮。</div>
       <div class="go">前往 a4-wwx.github.io/abo-musi →</div>
@@ -133,7 +265,7 @@
  var ring=document.getElementById('tourRing');
  sites.forEach(function(s){
   var a=document.createElement('a');
-  a.href=s.base+page;
+  a.setAttribute('data-tour-base',s.base+page); a.href=s.base+page+location.search;
   a.innerHTML='<span class="spark"></span>'+s.label+(location.hostname===s.host?' · 你正在這站':' →');
   if(location.hostname===s.host) a.className='here';
   ring.appendChild(a);
